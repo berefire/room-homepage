@@ -1,5 +1,5 @@
 import { SLIDES } from "@js/data";
-import { ANIMATION_DURATION, prefersReducedMotion } from "@js/shared";
+import { prefersReducedMotion } from "@js/shared";
 
 export function createSliderController({
   sourceElement,
@@ -50,23 +50,24 @@ export function createSliderController({
     });
   }
 
-  function showSlide(index) {
-    if (index < 0 || index >= SLIDES.length) {
-      return;
-    }
+  function goToSlide(index) {
+    if (isAnimating) return;
 
-    currentIndex = index;
+    currentIndex = (index + SLIDES.length) % SLIDES.length;
     animateSlide(render);
+  }
+
+  function showSlide(index) {
+    if (index < 0 || index >= SLIDES.length) return;
+    goToSlide(index);
   }
 
   function showNextSlide() {
-    currentIndex = (currentIndex + 1) % SLIDES.length;
-    animateSlide(render);
+    goToSlide(currentIndex + 1);
   }
 
   function showPreviousSlide() {
-    currentIndex = (currentIndex - 1 + SLIDES.length) % SLIDES.length;
-    animateSlide(render);
+    goToSlide(currentIndex - 1);
   }
 
   function getCurrentSlideIndex() {
