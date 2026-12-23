@@ -2,8 +2,6 @@ export const BREAKPOINTS = {
     desktop: "64em"
 };
 
-export const ANIMATION_DURATION = 300; // Duration in milliseconds
-
 export const REQUIRED_ELEMENTS = [
     // Mobile menu
     "mobileNavButton",
@@ -13,6 +11,7 @@ export const REQUIRED_ELEMENTS = [
     "mobileNavLinks",
 
     // Slider
+    "sliderRegion",
     "sliderSource",
     "sliderImage",
     "sliderTitle",

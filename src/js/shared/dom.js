@@ -9,6 +9,7 @@ const SELECTORS = {
   mobileNavLinks: ".site-nav--mobile .site-nav__link",
 
   // Slider
+  sliderRegion: "[data-slider]",
   sliderSource: "[data-slide-source]",
   sliderImage: "[data-slide-image]",
   sliderTitle: "[data-slide-title]",
@@ -75,6 +76,7 @@ function initDOMElements() {
     mobileNavContent: document.querySelector(SELECTORS.mobileNavContent),
     mobileNavLinks: document.querySelectorAll(SELECTORS.mobileNavLinks),
 
+    sliderRegion: document.querySelector(SELECTORS.sliderRegion),
     sliderSource: document.querySelector(SELECTORS.sliderSource),
     sliderImage: document.querySelector(SELECTORS.sliderImage),
     sliderTitle: document.querySelector(SELECTORS.sliderTitle),

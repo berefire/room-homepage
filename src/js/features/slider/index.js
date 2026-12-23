@@ -14,6 +14,7 @@ export function initializeSlider(){
     bindSliderEvents({
         previousSlideButton: DOM.previousSlideButton,
         nextSlideButton: DOM.nextSlideButton,
+        sliderRegion: DOM.sliderRegion,
         sliderController,
     });
 }
