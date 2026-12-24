@@ -45,7 +45,10 @@
     background-color: var(--color-bg-button-hero-control);
     color: var(--white);
 
-    @include mixins.focus-ring($color: var(--white), $offset: functions.rem(-4));
+    @include mixins.focus-ring(
+      $color: var(--white),
+      $offset: functions.rem(-4)
+    );
 
     &:hover {
       background-color: var(--color-bg-button-hero-control-hover);
@@ -95,10 +98,27 @@
     justify-content: space-between;
     text-transform: uppercase;
     color: var(--black);
+    transition: color 200ms ease;
 
     @include mixins.text-style(semantics.$text-button);
 
     @include mixins.focus-ring;
+
+    svg {
+      transition: transform 200ms ease;
+
+      @include mixins.reduced-motion {
+        transition: none;
+      }
+    }
+
+    &:hover {
+      color: var(--color-fc-hero-link-hover);
+
+      svg {
+        transform: translateX(functions.rem(8));
+      }
+    }
 
     @include mixins.mq("md") {
       inline-size: max-content;
