@@ -1,108 +1,59 @@
-import { isDesktop, prefersReducedMotion, lockScroll, unlockScroll } from "@js/shared";
+import { isDesktop, lockScroll, unlockScroll } from "@js/shared";
 
-export function createMenuController({
-  menu,
-  menuContent,
-  menuButton,
-  firstLink,
-}) {
+export function createMenuController({ menu, menuContent, menuButton, firstLink }) {
   let isClosing = false;
 
-  function setExpanded(expanded) {
-    menuButton.setAttribute(
-      "aria-expanded",
-      String(expanded)
+  function waitForTransitions(element) {
+    return Promise.allSettled(
+      element.getAnimations().map((animation) => animation.finished)
     );
   }
 
-  function focusFirstLink() {
-    firstLink.focus();
-  }
-
-  function restoreFocus() {
-    menuButton.focus();
-  }
-
-  function finishClose() {
-    if (!menu.open) {
-      return;
-    }
-
-    menu.close();
-    restoreFocus();
-    isClosing = false;
+  function setExpanded(expanded) {
+    menuButton.setAttribute("aria-expanded", String(expanded));
   }
 
   function openMenu() {
-    if (isDesktop()) {
-      return;
-
-    }
-
-    if (menu.open || isClosing) {
-      return;
-    }
+    if (isDesktop() || menu.open || isClosing) return;
 
     menu.showModal();
-    
-    requestAnimationFrame(() => {
-      menu.getBoundingClientRect();
-      menu.classList.add("animate");
-
-      focusFirstLink();
-    });
+    void menuContent.offsetWidth; // render the off-screen state first
+    menu.classList.add("animate");
 
     setExpanded(true);
-
     lockScroll();
+    firstLink.focus();
   }
 
-  function closeMenu() {
-    if (!menu.open || isClosing) {
-      return;
-    }
+  async function closeMenu() {
+    if (!menu.open || isClosing) return;
 
     isClosing = true;
-
-    setExpanded(false);
-
-    unlockScroll();
-
     menu.classList.remove("animate");
 
-    if (prefersReducedMotion()) {
-      finishClose();
-      return;
-    }
+    await waitForTransitions(menuContent); // empty with reduced motion, so instant
 
-    const handleTransitionEnd = (event) => {
-      if (event.target !== menuContent) {
-        return;
-      }
+    menu.close(); // fires "close" → handleClose
+  }
 
-      menuContent.removeEventListener(
-        "transitionend",
-        handleTransitionEnd
-      );
+  // Runs on EVERY close: button, Escape, viewport change
+  function handleClose() {
+    isClosing = false;
+    menu.classList.remove("animate");
+    setExpanded(false);
+    unlockScroll();
+    menuButton.focus();
+  }
 
-      finishClose();
-    };
-
-    menuContent.addEventListener(
-      "transitionend",
-      handleTransitionEnd
-    );
+  // Escape: slide out instead of disappearing instantly
+  function handleCancel(event) {
+    event.preventDefault();
+    closeMenu();
   }
 
   function toggleMenu() {
-    menu.open
-      ? closeMenu()
-      : openMenu();
+    menu.open ? closeMenu() : openMenu();
   }
 
-  return {
-    toggleMenu,
-    openMenu,
-    closeMenu,
-  };
+  return { toggleMenu, openMenu, closeMenu, handleClose, handleCancel };
 }
