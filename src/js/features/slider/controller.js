@@ -1,5 +1,4 @@
 import { SLIDES } from "@js/data";
-import { prefersReducedMotion } from "@js/shared";
 
 export function createSliderController({
   sourceElement,
