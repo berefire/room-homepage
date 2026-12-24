@@ -2,6 +2,11 @@ import { defineConfig, normalizePath } from "vite";
 import { readFileSync } from "node:fs";
 import { resolve } from "path";
 
+/**
+ * html-partials: replaces <!-- @include name --> in index.html with
+ * the contents of src/partials/name.html, in dev and at build time.
+ * Used to keep the desktop and mobile nav links in one place.
+ */
 function htmlPartials(partialsDir) {
   const dir = normalizePath(partialsDir);
 
