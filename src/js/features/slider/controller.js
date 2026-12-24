@@ -5,6 +5,7 @@ export function createSliderController({
   imageElement,
   titleElement,
   descriptionElement,
+  statusElement,
 }) {
   let currentIndex = 0;
   let isAnimating = false;
@@ -27,6 +28,7 @@ export function createSliderController({
 
     titleElement.textContent = slide.title;
     descriptionElement.textContent = slide.description;
+    statusElement.textContent = `Slide ${currentIndex + 1} of ${SLIDES.length}: ${slide.title}`;
   }
 
   async function animateSlide(update) {

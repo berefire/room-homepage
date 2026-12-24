@@ -19,4 +19,5 @@ export const REQUIRED_ELEMENTS = [
 
     "previousSlideButton",
     "nextSlideButton",
+    "sliderStatus"
 ];

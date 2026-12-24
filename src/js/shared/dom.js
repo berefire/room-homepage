@@ -16,6 +16,7 @@ const SELECTORS = {
   sliderDescription: "[data-slide-description]",
   previousSlideButton: '[data-action="previous"]',
   nextSlideButton: '[data-action="next"]',
+  sliderStatus: '[data-slide-status]',
 };
 
 function isCollection(value) {
@@ -83,6 +84,7 @@ function initDOMElements() {
     sliderDescription: document.querySelector(SELECTORS.sliderDescription),
     previousSlideButton: document.querySelector(SELECTORS.previousSlideButton),
     nextSlideButton: document.querySelector(SELECTORS.nextSlideButton),
+    sliderStatus: document.querySelector(SELECTORS.sliderStatus),
   };
 
   Object.entries(DOM).forEach(([key, element]) => {

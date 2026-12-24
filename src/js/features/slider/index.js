@@ -9,6 +9,7 @@ export function initializeSlider(){
         imageElement: DOM.sliderImage,
         titleElement: DOM.sliderTitle,
         descriptionElement: DOM.sliderDescription,
+        statusElement: DOM.sliderStatus,
     });
 
     bindSliderEvents({
