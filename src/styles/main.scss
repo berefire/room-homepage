@@ -1,3 +1,6 @@
+// Breakpoints come from src/config/breakpoints.js (injected by vite.config.js)
+@use "tokens/primitives/breakpoints" with ($breakpoints: $config-breakpoints);
+
 @use "base";
 @use "tokens";
 @use "layout";

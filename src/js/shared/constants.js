@@ -1,5 +1,7 @@
+import { BREAKPOINTS as CONFIG_BREAKPOINTS } from "../../config/breakpoints.js";
+
 export const BREAKPOINTS = {
-    desktop: "75em"
+    desktop: CONFIG_BREAKPOINTS.lg
 };
 
 export const REQUIRED_ELEMENTS = [

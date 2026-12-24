@@ -1,7 +1,2 @@
-// Also used in JS: src/js/shared/constants.js (BREAKPOINTS.desktop)
-$breakpoints: (
-  "sm": 22rem,
-  "md": 48rem,
-  "lg": 75rem,
-  "xl": 82rem
-) !default;
+// Configured from main.scss with values from src/config/breakpoints.js
+$breakpoints: () !default;
