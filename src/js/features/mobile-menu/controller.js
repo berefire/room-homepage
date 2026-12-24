@@ -16,7 +16,7 @@ export function createMenuController({ menu, menuContent, menuButton, firstLink 
   function openMenu() {
     if (isDesktop() || menu.open || isClosing) return;
 
-    menu.showModal();
+    menu.showModal(); // modal dialog: native focus containment, background becomes inert
     void menuContent.offsetWidth; // render the off-screen state first
     menu.classList.add("animate");
 
