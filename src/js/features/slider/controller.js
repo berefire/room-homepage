@@ -10,6 +10,15 @@ export function createSliderController({
   let currentIndex = 0;
   let isAnimating = false;
 
+  const animatedElements = [imageElement, titleElement, descriptionElement];
+
+  function waitForTransitions(elements) {
+    // Every running transition on any of the elements.
+    // With reduced motion (transition: none) this is empty and resolves immediately.
+    const animations = elements.flatMap((element) => element.getAnimations());
+    return Promise.allSettled(animations.map((animation) => animation.finished));
+  }
+
   function render() {
     const slide = SLIDES[currentIndex];
 
@@ -21,33 +30,28 @@ export function createSliderController({
     descriptionElement.textContent = slide.description;
   }
 
-  function animateSlide(update) {
+  async function animateSlide(update) {
     if (isAnimating) return;
-
-    const elements = [imageElement, titleElement, descriptionElement];
-
-    if (prefersReducedMotion()) {
-      update();
-      return;
-    }
-
     isAnimating = true;
 
-    elements.forEach((el) => el.classList.add("is-changing"));
+    try {
+      // 1. Fade out
+      animatedElements.forEach((element) =>
+        element.classList.add("is-changing"),
+      );
+      await waitForTransitions(animatedElements);
 
-    const handleTransitionEnd = () => {
+      // 2. Swap the content while it's invisible
       update();
 
-      requestAnimationFrame(() => {
-        elements.forEach((element) => element.classList.remove("is-changing"));
-
-        isAnimating = false;
-      });
-    };
-
-    imageElement.addEventListener("transitionend", handleTransitionEnd, {
-      once: true,
-    });
+      // 3. Fade in
+      animatedElements.forEach((element) =>
+        element.classList.remove("is-changing"),
+      );
+      await waitForTransitions(animatedElements);
+    } finally {
+      isAnimating = false; // always unlock, even if something throws
+    }
   }
 
   function goToSlide(index) {
