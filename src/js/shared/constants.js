@@ -1,5 +1,5 @@
 export const BREAKPOINTS = {
-    desktop: "64em"
+    desktop: "75em"
 };
 
 export const REQUIRED_ELEMENTS = [
